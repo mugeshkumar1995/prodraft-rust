@@ -1,0 +1,113 @@
+name: prodraft
+description: "A Flutter app to help manage pre-production and on-set workflow for short film projects."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.12.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^2.4.0
+
+  # Local Storage
+  sqflite: ^2.4.2
+  path: ^1.9.0
+
+  # Models & Serialization
+  freezed_annotation: ^3.0.0
+  json_annotation: ^4.9.0
+
+  # UI & UX
+  image_picker: ^1.0.0
+  intl: ^0.19.0
+  uuid: ^4.0.0
+  super_clipboard: ^0.9.1
+
+  # Export (PDF, Excel, CSV, JSON) & project backup archives
+  archive: ^3.4.10
+  pdf: ^3.10.0
+  printing: ^5.10.0
+  share_plus: ^10.1.4
+  excel: ^4.0.6
+  csv: ^6.0.0
+
+  # PDF import & in-app viewing (script tab)
+  pdfx: ^2.9.2
+  file_picker: ^11.0.2
+
+  # PDF text extraction (screenplay autofill)
+  syncfusion_flutter_pdf: ^27.1.48
+
+  # Utilities
+  logger: ^2.0.0
+  sqflite_common_ffi: ^2.4.2
+  path_provider: ^2.1.6
+  shared_preferences: ^2.3.3
+  window_manager: ^0.5.2
+  url_launcher: ^6.3.0
+
+  # In-app map picker (OpenStreetMap tiles + free Nominatim geocoding)
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+  sqflite_common_ffi_web: ^1.1.2
+  scrollable_positioned_list: ^0.3.8
+  qr_flutter: ^4.1.0
+  flutter_rust_bridge: 2.13.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0
+
+  # Code Generation
+  build_runner: ^2.4.0
+  freezed: ^3.0.0
+  json_serializable: ^6.7.0
+
+  # Testing
+  mockito: ^5.4.0
+
+  # App icon generation (run: dart run flutter_launcher_icons)
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  windows:
+    generate: true
+    image_path: "assets/branding/precine_icon_1024.png"
+    icon_size: 256
+  web:
+    generate: true
+    image_path: "assets/branding/precine_icon_1024.png"
+    background_color: "#ffffff"
+    theme_color: "#2383E2"
+  image_path: "assets/branding/precine_icon_1024.png"
+  adaptive_icon_background: "#ffffff"
+  adaptive_icon_foreground: "assets/branding/precine_mark_adaptive_fg.png"
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/branding/
+    # English word list behind the screenplay editor's spell check.
+    # Regenerate with: python tool/build_spell_dictionary.py
+    - assets/dictionaries/
+
+  fonts:
+    - family: CourierPrime
+      fonts:
+        - asset: assets/fonts/CourierPrime-Regular.ttf
+        - asset: assets/fonts/CourierPrime-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/CourierPrime-Italic.ttf
+          style: italic
+        - asset: assets/fonts/CourierPrime-BoldItalic.ttf
+          weight: 700
+          style: italic
